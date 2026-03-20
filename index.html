@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cãorrida | Landing Page</title>
+  <style>
+    :root {
+      --orange: #f6a51a;
+      --purple: #5520c8;
+      --purple-2: #4b1fb8;
+      --purple-soft: #6a38d1;
+      --cream: #fff7e8;
+      --white: #ffffff;
+      --black: #000000;
+      --border-soft: #e8d9ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--orange);
+      color: var(--purple-2);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.18), transparent 25%),
+        var(--orange);
+    }
+
+    .paw, .cloud {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .paw {
+      font-size: 46px;
+    }
+
+    .paw-1 { top: 30px; left: 55px; }
+    .paw-2 { top: 100px; left: 18px; font-size: 34px; }
+    .paw-3 { bottom: 110px; left: 90px; font-size: 42px; }
+
+    .cloud { font-size: 68px; opacity: 0.95; }
+    .cloud-1 { top: 110px; right: 280px; }
+    .cloud-2 { top: 190px; right: 60px; font-size: 86px; }
+    .cloud-3 { bottom: 150px; left: 48%; font-size: 72px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      padding: 70px 0 120px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 34px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: clamp(64px, 12vw, 138px);
+      line-height: 0.92;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+
+    .brand {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: lowercase;
+    }
+
+    .brand-heart {
+      font-size: 34px;
+    }
+
+    .hero-text {
+      margin-top: 26px;
+      max-width: 620px;
+      font-size: 28px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: #5b2bc6;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+      padding: 20px 34px;
+      font-size: 28px;
+      font-weight: 900;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: var(--white);
+      box-shadow: 0 10px 0 rgba(67, 22, 165, 0.55);
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+
+    .btn-secondary {
+      border: 4px solid var(--purple);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--purple);
+      font-size: 24px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 60px;
+      background: var(--white);
+      border: 4px solid var(--purple);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      transform: rotate(6deg);
+      z-index: 2;
+    }
+
+    .dog-card {
+      width: 100%;
+      max-width: 440px;
+      min-height: 430px;
+      border: 10px solid var(--purple);
+      background: rgba(255,255,255,0.92);
+      border-radius: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      padding: 34px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: floaty 3.5s ease-in-out infinite;
+    }
+
+    .dog-emoji {
+      font-size: 150px;
+      line-height: 1;
+    }
+
+    .dog-title {
+      margin-top: 10px;
+      font-size: 42px;
+      font-weight: 900;
+    }
+
+    .dog-desc {
+      margin-top: 14px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--purple-soft);
+      line-height: 1.35;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    .checkered {
+      height: 72px;
+      background: linear-gradient(135deg, var(--purple) 25%, transparent 25%, transparent 50%, var(--purple) 50%, var(--purple) 75%, transparent 75%, transparent 100%);
+      background-size: 60px 60px;
+      opacity: 0.95;
+    }
+
+    .down-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -30px;
+    }
+
+    .down-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--purple);
+      border: 4px solid #ede8ff;
+      font-size: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.15);
+    }
+
+    .section-info {
+      background: var(--cream);
+      padding: 90px 0;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(40px, 7vw, 68px);
+      font-weight: 900;
+    }
+
+    .section-subtitle {
+      margin-top: 14px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--purple-soft);
+      line-height: 1.4;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 4px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+
+    .info-icon {
+      font-size: 42px;
+    }
+
+    .info-title {
+      margin-top: 14px;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .info-text {
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--purple-soft);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 54px;
+    }
+
+    .card-orange,
+    .card-purple {
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.12);
+    }
+
+    .card-orange {
+      background: var(--orange);
+      color: var(--purple-2);
+    }
+
+    .card-purple {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .card-title {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .list-boxes {
+      margin-top: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .list-item-light {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255,255,255,0.82);
+      border-radius: 22px;
+      padding: 16px 18px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .list-item-dark {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 22px;
+      padding: 16px 18px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .section-form {
+      background: var(--orange);
+      padding: 90px 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--white);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    .form-heading {
+      margin-top: 18px;
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .form-text {
+      margin-top: 18px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #5b2bc6;
+      max-width: 620px;
+    }
+
+    .benefit-list {
+      margin-top: 30px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .benefit-item {
+      background: rgba(255,255,255,0.72);
+      border-radius: 22px;
+      padding: 16px 18px;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    .form-box {
+      background: var(--white);
+      border: 6px solid var(--purple);
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: 0 22px 40px rgba(0,0,0,0.16);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--purple-2);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 2px solid #d9c5ff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 20px;
+      outline: none;
+      color: var(--purple-2);
+      background: var(--white);
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--purple);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      border-radius: 24px;
+      background: var(--purple);
+      color: var(--white);
+      padding: 20px;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 0 10px 0 rgba(67, 22, 165, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(2px);
+      box-shadow: 0 6px 0 rgba(67, 22, 165, 0.55);
+    }
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 24px 0;
+    }
+
+    .footer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .details-grid,
+      .form-grid,
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding-top: 90px;
+      }
+
+      .hero-visual {
+        justify-content: center;
+      }
+
+      .badge {
+        right: 50%;
+        transform: translateX(50%) rotate(6deg);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: min(100% - 24px, 1200px);
+      }
+
+      .paw, .cloud {
+        display: none;
+      }
+
+      .hero-grid,
+      .info-grid,
+      .details-grid,
+      .form-grid,
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-grid {
+        padding: 60px 0 110px;
+      }
+
+      .eyebrow {
+        font-size: 24px;
+      }
+
+      .hero-text,
+      .section-subtitle,
+      .form-text,
+      .info-text,
+      .list-item-light,
+      .list-item-dark,
+      .benefit-item {
+        font-size: 18px;
+      }
+
+      .btn {
+        width: 100%;
+        font-size: 24px;
+        padding: 18px 24px;
+      }
+
+      .btn-secondary {
+        font-size: 21px;
+      }
+
+      .dog-card {
+        min-height: 360px;
+        padding: 28px 20px;
+      }
+
+      .dog-emoji {
+        font-size: 120px;
+      }
+
+      .dog-title,
+      .card-title {
+        font-size: 32px;
+      }
+
+      .badge {
+        font-size: 22px;
+        padding: 10px 18px;
+        top: -8px;
+      }
+
+      .card-orange,
+      .card-purple,
+      .form-box,
+      .info-card {
+        padding: 22px;
+      }
+
+      .field label {
+        font-size: 18px;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 17px;
+      }
+
+      .submit-btn {
+        font-size: 24px;
+      }
+
+      .footer-wrap {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="paw paw-1">🐾</div>
+    <div class="paw paw-2">🐾</div>
+    <div class="paw paw-3">🐾</div>
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="cloud cloud-3">☁️</div>
+
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Uma corrida por</p>
+        <h1 class="title">Cãorrida</h1>
+
+        <div class="brand">
+          <span class="brand-name">petlove</span>
+          <span class="brand-heart">❤️</span>
+        </div>
+
+        <p class="hero-text">
+          Um evento divertido para quem ama correr, se movimentar e viver momentos incríveis ao lado do seu melhor amigo de quatro patas.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#inscricao" class="btn btn-primary">Inscreva-se</a>
+          <a href="#evento" class="btn btn-secondary">Ver informações</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="badge">CÃO-RIDA</div>
+        <div class="dog-card">
+          <div>
+            <div class="dog-emoji">🐶</div>
+            <div class="dog-title">Seu pet no centro da diversão</div>
+            <p class="dog-desc">
+              Corrida, brincadeiras, kits exclusivos e muita fofura em um só evento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="checkered"></div>
+      <div class="down-wrap">
+        <a href="#evento" class="down-btn">↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="evento" class="section-info">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Informações do evento</h2>
+          <p class="section-subtitle">
+            Tudo o que você precisa saber para participar da corrida mais fofa do ano.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">📅</div>
+            <h3 class="info-title">Data</h3>
+            <p class="info-text">22 de março de 2026</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <h3 class="info-title">Local</h3>
+            <p class="info-text">Parque Ibiraquera</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">⏰</div>
+            <h3 class="info-title">Horário</h3>
+            <p class="info-text">8h 00 da manhã</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">🐕</div>
+            <h3 class="info-title">Percurso</h3>
+            <p class="info-text">Pequeno 3km • Médio 5km • Grande 6km</p>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="card-orange">
+            <h3 class="card-title">O que está incluso?</h3>
+            <div class="list-boxes">
+              <div class="list-item-light"><span>🐾</span><span>Boné e coleira guia personalizada</span></div>
+              <div class="list-item-light"><span>🐾</span><span>Distribuição de cata caca e porta água/ração</span></div>
+              <div class="list-item-light"><span>🐾</span><span>Espaço pet com ativações, stands e brincadeiras</span></div>
+              <div class="list-item-light"><span>🐾</span><span>Pódio e entrega de medalhas dos 3 primeiros colocados</span></div>
+            </div>
+          </div>
+
+          <div class="card-purple">
+            <h3 class="card-title">Regras básicas</h3>
+            <div class="list-boxes">
+              <div class="list-item-dark">Os pets devem participar com guia durante todo o evento.</div>
+              <div class="list-item-dark">Leve água e respeite o ritmo do seu animal.</div>
+              <div class="list-item-dark">É obrigatório apresentar comprovante de vacinação atualizado.</div>
+              <div class="list-item-dark">A participação de menores deve ser acompanhada por um responsável.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscricao" class="section-form">
+      <div class="container form-grid">
+        <div>
+          <span class="pill">Garanta sua vaga</span>
+          <h2 class="form-heading">Formulário de inscrição</h2>
+          <p class="form-text">
+            Preencha seus dados e finalize sua inscrição para participar da Cãorrida com o seu pet.
+          </p>
+
+          <div class="benefit-list">
+            <div class="benefit-item">✔ Processo rápido e simples</div>
+            <div class="benefit-item">✔ Vagas limitadas</div>
+            <div class="benefit-item">✔ Confirmação por e-mail</div>
+          </div>
+        </div>
+
+        <form class="form-box" onsubmit="event.preventDefault(); alert('Inscrição enviada com sucesso!');">
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input id="nome" type="text" placeholder="Digite seu nome" required>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" type="email" placeholder="Digite seu e-mail" required>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" type="tel" placeholder="(11) 99999-9999" required>
+            </div>
+            <div class="field">
+              <label for="idade">Idade</label>
+              <input id="idade" type="number" placeholder="Sua idade" required>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="pet">Nome do pet</label>
+              <input id="pet" type="text" placeholder="Nome do seu pet" required>
+            </div>
+            <div class="field">
+              <label for="porte">Porte do pet</label>
+              <select id="porte" required>
+                <option value="">Selecione</option>
+                <option>Pequeno</option>
+                <option>Médio</option>
+                <option>Grande</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="obs">Observações</label>
+            <textarea id="obs" placeholder="Escreva alguma informação importante"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Confirmar inscrição</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-links">
+        <span>Condições e suporte</span>
+        <span>Política de Privacidade</span>
+      </div>
+      <div>Criado para a landing page da Cãorrida</div>
+    </div>
+  </footer>
+</body>
+</html>
